@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>API Links</title>
+</head>
+
+<body>
+    <h1>API Endpoints</h1>
+    <ul>
+        <li><a href="#" onclick="fetchUrl('/api/setsession')">Set Session</a></li>
+        <li><a href="#" onclick="fetchUrl('/api/destroysession')">Destroy Session</a></li>
+        <li><a href="#" onclick="fetchUrl('/api/session-info')">Get Session Info</a></li>
+    </ul>
+
+
+    <script>
+        function fetchUrl(url) {
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    alert(JSON.stringify(data));
+                })
+                .catch(err => alert("Error: " + err));
+            return false; // prevent navigation
+        }
+    </script>
+
+</body>
+
+</html>
